@@ -325,13 +325,16 @@ def admin_panel():
             i.item_name,
             s.name,
             c.proof_description,
-            c.claim_status
+            c.claim_status,
+            finder.name,
+            finder.phone,
+            finder.email
         FROM claims c
         JOIN items i ON c.item_id = i.item_id
         JOIN students s ON c.student_id = s.student_id
+        JOIN students finder ON i.student_id = finder.student_id
         ORDER BY c.claim_id DESC
         """
-
         cursor.execute(query)
         claims = cursor.fetchall()
 

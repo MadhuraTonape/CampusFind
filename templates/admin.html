@@ -27,6 +27,13 @@
             <p><strong>Student:</strong> {{ claim[2] }}</p>
             <p><strong>Proof:</strong> {{ claim[3] }}</p>
             <p><strong>Status:</strong> {{ claim[4] }}</p>
+            {% if claim[4] == 'APPROVED' %}
+                <hr>
+                <h4>Finder Contact</h4>
+                <p><strong>Finder:</strong> {{ claim[5] }}</p>
+                <p><strong>Phone:</strong> {{ claim[6] or 'Not provided' }}</p>
+                <p><strong>Email:</strong> {{ claim[7] or 'Not provided' }}</p>
+            {% endif %}
 
             {% if claim[4] == 'PENDING' %}
             <form action="/manage-claim" method="POST">

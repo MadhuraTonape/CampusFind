@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app.secret_key = os.getenv("SECRET_KEY")
-app.secret_key = "campusfind_secret_key_2026"
+
 
 @app.route("/")
 def home():

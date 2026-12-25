@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Claim Item - CampusFind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Campus<span>Find</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/items">All Items</a>
+    </div>
+</nav>
+
+<section class="services">
+    <h2>Claim Your Item</h2>
+    <p class="section-description">
+        Enter the item details and proof of ownership.
+    </p>
+
+    <form action="/claim" method="POST" class="register-form">
+
+        <input type="number" name="student_id"
+               placeholder="Enter Student ID" required>
+
+        <input type="number" name="item_id"
+               placeholder="Enter Item ID" required>
+
+        <textarea name="proof_description"
+                  placeholder="Describe why this item belongs to you"
+                  required></textarea>
+
+        <button type="submit" class="btn primary">
+            Submit Claim
+        </button>
+
+    </form>
+</section>
+
+</body>
+</html>

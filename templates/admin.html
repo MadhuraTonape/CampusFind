@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - CampusFind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Campus<span>Find</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/items">All Items</a>
+    </div>
+</nav>
+
+<section class="services">
+    <h2>Admin Panel</h2>
+    <p class="section-description">Manage student item claims.</p>
+
+    <div class="service-container">
+        {% for claim in claims %}
+        <div class="service-card">
+            <h3>Claim ID: {{ claim[0] }}</h3>
+            <p><strong>Item:</strong> {{ claim[1] }}</p>
+            <p><strong>Student:</strong> {{ claim[2] }}</p>
+            <p><strong>Proof:</strong> {{ claim[3] }}</p>
+            <p><strong>Status:</strong> {{ claim[4] }}</p>
+
+            {% if claim[4] == 'PENDING' %}
+            <form action="/manage-claim" method="POST">
+                <input type="hidden" name="claim_id" value="{{ claim[0] }}">
+                <button type="submit" name="action" value="APPROVED" class="btn primary">
+                    Approve
+                </button>
+                <button type="submit" name="action" value="REJECTED" class="btn primary">
+                    Reject
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% else %}
+        <p>No claims found.</p>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Items - CampusFind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Campus<span>Find</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/items">All Items</a>
+    </div>
+</nav>
+
+<section class="services">
+    <h2>Search Campus Items</h2>
+    <p class="section-description">
+        Search for lost or found belongings.
+    </p>
+
+    <form action="/search" method="GET" class="register-form">
+        <input
+            type="text"
+            name="item_name"
+            placeholder="Enter item name..."
+            required
+        >
+        <button type="submit" class="btn primary">
+            Search
+        </button>
+    </form>
+
+    <div class="service-container">
+        {% for item in items %}
+        <div class="service-card">
+            <h3>{{ item[0] }}</h3>
+            <p><strong>Type:</strong> {{ item[1] }}</p>
+            <p><strong>Category:</strong> {{ item[2] }}</p>
+            <p><strong>Location:</strong> {{ item[3] }}</p>
+            <p><strong>Status:</strong> {{ item[4] }}</p>
+        </div>
+        {% else %}
+        {% if searched %}
+        <p>No matching items found.</p>
+        {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>

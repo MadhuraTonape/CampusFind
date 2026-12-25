@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login - CampusFind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Campus<span>Find</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+    </div>
+</nav>
+
+<section class="services">
+    <h2>Admin Login</h2>
+    <p class="section-description">Login to manage student claims.</p>
+
+    <form action="/admin-login" method="POST" class="register-form">
+
+        <input type="text" name="username"
+               placeholder="Enter Admin Username" required>
+
+        <input type="password" name="password"
+               placeholder="Enter Admin Password" required>
+
+        <button type="submit" class="btn primary">
+            Login
+        </button>
+
+    </form>
+</section>
+
+</body>
+</html>

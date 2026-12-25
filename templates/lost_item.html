@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Lost Item - CampusFind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Campus<span>Find</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+    </div>
+</nav>
+
+<section class="services">
+    <h2>Report a Lost Item</h2>
+    <p class="section-description">
+        Tell us about the item you lost.
+    </p>
+
+    <form action="/report-lost" method="POST" class="register-form">
+
+        <input type="number" name="student_id"
+               placeholder="Enter Student ID" required>
+
+        <input type="text" name="item_name"
+               placeholder="Enter Item Name" required>
+
+        <select name="category_id" required>
+            <option value="">Select Category</option>
+            <option value="1">Electronics</option>
+            <option value="2">Books</option>
+            <option value="3">ID Cards</option>
+            <option value="4">Bags</option>
+            <option value="5">Accessories</option>
+            <option value="6">Others</option>
+        </select>
+
+        <input type="text" name="description"
+               placeholder="Item Description">
+
+        <input type="text" name="location"
+               placeholder="Where did you lose it?">
+
+        <button type="submit" class="btn primary">
+            Submit Lost Report
+        </button>
+
+    </form>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Items - CampusFind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Campus<span>Find</span></div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+    </div>
+</nav>
+
+<section class="services">
+    <h2>All Reported Items</h2>
+    <p class="section-description">
+        View all lost and found items reported on campus.
+    </p>
+
+    <div class="service-container">
+        {% for item in items %}
+        <div class="service-card">
+            <h3>{{ item[1] }}</h3>
+            <p><strong>Type:</strong> {{ item[2] }}</p>
+            <p><strong>Category:</strong> {{ item[3] }}</p>
+            <p><strong>Description:</strong> {{ item[4] }}</p>
+            <p><strong>Location:</strong> {{ item[5] }}</p>
+            <p><strong>Reported by:</strong> {{ item[6] }}</p>
+            <p><strong>Status:</strong> {{ item[7] }}</p>
+        </div>
+        {% else %}
+        <p>No items reported yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>

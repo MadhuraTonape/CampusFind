@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Campus<span>Find</span></div>
+        
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/register">Register</a>
+        <a href="/report-lost">Report Lost</a>
+        <a href="/report-found">Report Found</a>
+        <a href="/items">All Items</a>
+        <a href="/search">Search</a>
+        <a href="/claim">Claim Item</a>
+        <a href="/admin">Admin</a>
+    </div>
+
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">YOUR CAMPUS, CONNECTED</p>
+            <h1>Lost Something?<br><span>Let's Find It.</span></h1>
+            <p class="description">
+                A simple platform to report lost belongings,
+                find missing items and reconnect people with
+                their valuable possessions.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="btn primary">Get Started</a>
+                <a href="#about" class="btn secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2>What Would You Like To Do?</h2>
+        <p class="section-description">
+            Choose a service to get started.
+        </p>
+
+        <div class="service-container">
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Report Lost Item</h3>
+                <p>Lost something on campus? Report it here.</p>
+                <a href="/report-lost" class="card-link">Report Now →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Report Found Item</h3>
+                <p>Found something? Help its owner find it.</p>
+                <a href="/report-found" class="card-link">Report Now →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔎</div>
+                <h3>Search Items</h3>
+                <p>Search through lost and found belongings.</p>
+               <a href="/search" class="card-link">Search Now →</a>
+            </div>
+            <div class="service-card">
+    <div class="service-icon">📋</div>
+    <h3>Claim Item</h3>
+    <p>Submit a claim to recover your belongings.</p>
+    <a href="/claim" class="card-link">Claim Now →</a>
+</div>
+
+<div class="service-card">
+    <div class="service-icon">📚</div>
+    <h3>View All Items</h3>
+    <p>Explore all reported lost and found items.</p>
+    <a href="/items" class="card-link">View Items →</a>
+</div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About CampusFind</h2>
+        <p>
+            CampusFind is a campus-based Lost and Found
+            Management System designed to make reporting,
+            searching and claiming lost belongings easier.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 CampusFind | Campus Lost & Found Management System</p>
+    </footer>
+
+</body>
+</html>
